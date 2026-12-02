@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今天，猫替我值班 · 致乖宝</title>
+  <link rel="stylesheet" href="./styles.css?v=59" />
+</head>
+<body data-phase="opening">
+  <!-- 柔和暗木色柔焦背景延伸（恢复最开始那种舒适电影画幅感） -->
+  <div class="stage-aura" aria-hidden="true"></div>
+  <!-- 顶部极简浮层控制 -->
+  <header class="top-bar">
+    <div class="top-left">
+    </div>
+    <div class="top-right">
+      <!-- 记忆碎片收纳画框按钮（点开可看 3×3 拼图收集进度） -->
+      <button type="button" class="pill-btn shard-tray-btn" id="shardTrayBtn" aria-label="查看收集到的记忆碎片">
+        <span class="mini-grid-icon" id="miniGridIcon" aria-hidden="true">
+          <i data-shard-dot="0"></i><i data-shard-dot="1"></i><i data-shard-dot="2"></i>
+          <i data-shard-dot="3"></i><i data-shard-dot="4"></i><i data-shard-dot="5"></i>
+          <i data-shard-dot="6"></i><i data-shard-dot="7"></i><i data-shard-dot="8"></i>
+        </span>
+        <span class="shard-count" id="shardCount">0/9</span>
+      </button>
+      <button type="button" class="pill-btn" id="btnSoundToggle" aria-label="开关声音">🔊</button>
+      <button type="button" class="pill-btn" id="btnReset" aria-label="重新开始">↻</button>
+    </div>
+  </header>
+
+  <!-- 演唱会暗场氛围滤镜 & 暖光浮尘/星光粒子层 -->
+  <div class="concert-veil" aria-hidden="true"></div>
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+  <!-- 碎片掉落飞入画框的动画层 -->
+  <div class="flying-shard-layer" id="flyingShardLayer" aria-hidden="true"></div>
+
+  <!-- 左右全景滑动箭头 -->
+  <button type="button" class="pan-arrow pan-arrow-left" id="panLeftBtn" aria-label="向左查看">‹</button>
+  <button type="button" class="pan-arrow pan-arrow-right" id="panRightBtn" aria-label="向右查看">›</button>
+
+  <!-- 主舞台：可左右平滑拖动探索的全景手绘餐厅 -->
+  <main class="panorama-viewport" id="panoramaViewport" aria-label="可左右滑动的家里的餐厅场景">
+    <div class="scene-canvas" id="sceneCanvas">
+      <!-- 跟随说话对象移动的绘本对话框（贴在罗小黑 / 小灰猫 / 厨房门旁，点一下可收起） -->
+      <div class="cat-whisper" id="catWhisper" data-who="black" role="status" aria-live="polite" title="点一下收起对话框">
+        <span class="whisper-speaker" id="whisperSpeaker">罗小黑</span>
+        <p class="whisper-text" id="whisperText">我叼来一张纸条，点我接过吧 ✉️</p>
+      </div>
+      <!-- 吉卜力手绘餐厅与碎花餐桌主画 -->
+      <picture>
+        <source media="(max-width: 860px)" srcset="./art/dining-room-bg-mobile.jpg?v=1" />
+        <img
+          class="scene-bg-img"
+          src="./art/dining-room-bg-character.jpg?v=4k-1"
+          alt="你们家的餐厅与碎花餐桌，厨房里戴细银框眼镜的旅伴正系着红围裙做饭"
+          draggable="false"
+        />
+      </picture>
+
+      <!-- 活着的暖光层：吊灯呼吸光晕 + 桌角小蜡烛微微摇曳 -->
+      <div class="living-lamp-glow" aria-hidden="true"></div>
+      <div class="living-candle-glow" aria-hidden="true"></div>
+
+      <!-- 左侧厨房门彩蛋热点（偷听厨房里做饭的圆眼镜旅伴） -->
+      <button
+        type="button"
+        class="kitchen-hotspot"
+        id="kitchenDoorBtn"
+        aria-label="偷看厨房里正在做饭的圆眼镜旅伴"
+      >
+        <span class="kitchen-steam s1" aria-hidden="true"></span>
+        <span class="kitchen-steam s2" aria-hidden="true"></span>
+        <span class="kitchen-steam s3" aria-hidden="true"></span>
+        <span class="room-spot-label">厨房正忙 · 点我偷听</span>
+      </button>
+
+      <!-- 碎片 2：厨房里圆眼镜旅伴身上系着的红围裙（由餐桌移至厨房围裙位置） -->
+      <button
+        type="button"
+        class="room-hotspot hotspot-apron memory-spot"
+        id="propApron"
+        data-item-id="apron"
+        aria-label="红围裙：厨房里正在做饭的红围裙"
+      >
+        <span class="glint-spark" aria-hidden="true">✦</span>
+        <span class="room-spot-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>一起做饭的红围裙
+        </span>
+      </button>
+
+      <!-- ================= 墙面与房间可点击记忆点（3 处） ================= -->
+      <!-- 碎片 4：左侧胡桃木玻璃老柜 -->
+      <button
+        type="button"
+        class="room-hotspot hotspot-hutch memory-spot"
+        id="wallHutch"
+        data-item-id="hutch"
+        aria-label="胡桃木老柜：山城灯火与罗小黑大头贴"
+      >
+        <span class="glint-spark" aria-hidden="true">✦</span>
+        <span class="room-spot-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>胡桃木老柜
+        </span>
+      </button>
+
+      <!-- 碎片 5：右侧墙上最大的秋日红砖小屋画框 -->
+      <button
+        type="button"
+        class="room-hotspot hotspot-autumn memory-spot"
+        id="wallAutumn"
+        data-item-id="autumnFrame"
+        aria-label="墙上的秋日画：大连海边花丛实况"
+      >
+        <span class="glint-spark" aria-hidden="true">✦</span>
+        <span class="room-spot-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>墙上的秋日画
+        </span>
+      </button>
+
+      <!-- 碎片 6：最右侧墙上的绿框橘色日落画 -->
+      <button
+        type="button"
+        class="room-hotspot hotspot-sunset memory-spot"
+        id="wallSunset"
+        data-item-id="sunsetFrame"
+        aria-label="墙上的日落画：峨眉山云海日出实况"
+      >
+        <span class="glint-spark" aria-hidden="true">✦</span>
+        <span class="room-spot-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>墙上的日落画
+        </span>
+      </button>
+
+      <!-- ================= 餐桌可点击物件（3 处） ================= -->
+      <!-- 左下桌角：已展开后收好的值班纸条（随时可点开重看） -->
+      <button type="button" class="tucked-note" id="tuckedNoteBtn" aria-label="再看一遍罗小黑的纸条">
+        <span class="tucked-paper">
+          <span class="tucked-lines"></span>
+          <span class="tucked-paw">🐾</span>
+        </span>
+        <span class="prop-label">值班纸条</span>
+      </button>
+
+      <!-- 碎片 1：家门钥匙串（家附近的公园夜晚实况） -->
+      <button
+        type="button"
+        class="table-prop prop-keys memory-spot"
+        id="propKeys"
+        data-item-id="parkKeys"
+        aria-label="家门钥匙串：家附近公园的夜晚实况"
+      >
+        <span class="prop-shadow prop-shadow-keys" aria-hidden="true"></span>
+        <img class="prop-art" src="./art/prop-keys-warm.png?v=32" alt="放在奶油陶瓷钥匙碟里、挂着绿叶吊坠和小木牌的家门钥匙串" draggable="false" />
+        <span class="prop-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>家附近公园的夜晚
+        </span>
+      </button>
+
+      <!-- 桌上的复古拍立得相机（点击翻看全部 35mm 胶片相册） -->
+      <button
+        type="button"
+        class="table-prop prop-polaroid"
+        id="propPolaroid"
+        aria-label="复古拍立得相机：查看所有拍过的胶片照片"
+      >
+        <span class="prop-shadow prop-shadow-polaroid" aria-hidden="true"></span>
+        <img class="prop-art" src="./art/prop-polaroid-warm.png?v=31" alt="摆在碎花桌布上的复古彩虹拍立得相机" draggable="false" />
+      </button>
+
+      <!-- 碎片 3：东安湖的荧光棒（初始平躺在桌底木地板上、被前景垂落桌布自然遮住大部分） -->
+      <button
+        type="button"
+        class="table-prop prop-glowstick memory-spot"
+        id="propGlowstick"
+        data-item-id="glowstick"
+        aria-label="荧光棒：东安湖那晚的合唱"
+      >
+        <span class="prop-shadow prop-shadow-blue" aria-hidden="true"></span>
+        <img class="prop-art" src="./art/prop-glowstick-warm.png?v=42" alt="藏在桌布底下木地板上、跃上餐桌后会亮起柔蓝光的东安湖演唱会荧光棒" draggable="false" />
+        <span class="prop-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>东安湖的荧光棒
+        </span>
+      </button>
+
+      <!-- 前景垂落桌布遮挡层：与背景原画逐像素对齐，真实挡住桌底地板上未取出前的荧光棒 -->
+      <img
+        class="tablecloth-hem-mask"
+        src="./art/tablecloth-front-hem.png?v=43"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+      />
+
+      <!-- 碎片 7：新疆的馕 -->
+      <button
+        type="button"
+        class="table-prop prop-naan memory-spot"
+        id="propNaan"
+        data-item-id="naan"
+        aria-label="新疆的馕：喀什古城的阳光与旅拍"
+      >
+        <span class="prop-shadow prop-shadow-naan" aria-hidden="true"></span>
+        <img class="prop-art" src="./art/prop-naan-warm.png?v=29" alt="平放在餐桌桌布上的金黄新疆烤馕" draggable="false" />
+        <span class="prop-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>新疆的馕
+        </span>
+      </button>
+
+      <!-- 餐桌彩蛋：乖宝专属 29 围着 30 粉色树莓生日蛋糕 -->
+      <button
+        type="button"
+        class="table-prop prop-cake"
+        id="propCake"
+        aria-label="粉色树莓生日蛋糕"
+      >
+        <span class="prop-shadow prop-shadow-cake" aria-hidden="true"></span>
+        <img class="prop-art" src="./art/prop-cake-warm.png?v=2" alt="摆在碎花桌布上的粉色 29 与 30 树莓巧克力球生日蛋糕" draggable="false" />
+      </button>
+
+      <!-- 碎片 8：东方明珠小摆件 -->
+      <button
+        type="button"
+        class="table-prop prop-pearl-tower memory-spot"
+        id="propPearlTower"
+        data-item-id="pearlTower"
+        aria-label="东方明珠摆件：上海外滩与云端比心"
+      >
+        <span class="prop-shadow prop-shadow-pearl" aria-hidden="true"></span>
+        <img class="prop-art" src="./art/prop-pearl-tower-warm.png?v=26" alt="立在餐桌上的精致东方明珠小摆件" draggable="false" />
+        <span class="prop-label">
+          <span class="prop-check" aria-hidden="true">🧩</span>东方明珠摆件
+        </span>
+      </button>
+
+      <!-- 被小灰猫压在爪子下、集齐 6 块碎片后扒出来的最终画卡 -->
+      <button
+        type="button"
+        class="table-birthday-card"
+        id="tableCardBtn"
+        aria-label="打开小灰猫扒出来的生日画卡，拼合记忆碎片"
+      >
+        <span class="envelope-body">
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal">🐾</span>
+          <span class="envelope-title">给乖宝</span>
+        </span>
+        <span class="card-callout">拼合这幅画 · 听我亲口说</span>
+      </button>
+
+      <!-- 今日值班领班：原版罗小黑 -->
+      <button type="button" class="cat-actor cat-black" id="blackCatBtn" aria-label="罗小黑">
+        <span class="cat-shadow" aria-hidden="true"></span>
+        <div class="cat-art-wrap lxh-wrap">
+          <img class="cat-art" src="./art/cat-luoxiaohei.png" alt="乖乖坐在餐桌上的罗小黑" draggable="false" />
+          <span class="mouth-note-badge" id="mouthNoteBadge" aria-hidden="true">
+            <span class="mn-line mn-line-1"></span>
+            <span class="mn-line mn-line-2"></span>
+            <span class="mn-wax"></span>
+          </span>
+        </div>
+        <span class="opening-callout" id="openingCallout">点我接过纸条 ✉️</span>
+        <span class="cat-nameplate">罗小黑 · 值班中</span>
+      </button>
+
+      <!-- 最终画卡看守员：小灰猫（与罗小黑同画风动画形象，接过交接条后从地板跳上餐桌） -->
+      <button type="button" class="cat-actor cat-grey" id="greyCatBtn" aria-label="小灰猫" disabled>
+        <span class="cat-shadow cat-shadow-grey" aria-hidden="true"></span>
+        <div class="cat-art-wrap">
+          <img class="cat-art grey-cat-pose grey-cat-sitting" src="./art/cat-grey-jump-seated.webp" alt="蓝灰色眼睛的银渐层小灰猫" draggable="false" />
+          <img class="cat-art grey-cat-pose grey-cat-crouching" src="./art/cat-grey-jump-crouch.webp" alt="" draggable="false" />
+          <img class="cat-art grey-cat-pose grey-cat-airborne" src="./art/cat-grey-jump-leap.webp" alt="" draggable="false" />
+        </div>
+        <span class="cat-nameplate">小灰猫 · 压着底卡</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- 弹窗 1：罗小黑叼来的折叠纸条 -->
+  <div class="modal-backdrop" id="noteModal" aria-hidden="true">
+    <article class="paper-note-sheet" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+      <div class="note-crease" aria-hidden="true"></div>
+      <div class="note-badge">🐾 今日值班交接条</div>
+      <h2 class="note-salutation" id="noteTitle">乖宝：</h2>
+      <div class="note-body" id="noteBody"></div>
+      <p class="note-signoff" id="noteSignoff"></p>
+      <div class="note-actions">
+        <button type="button" class="warm-btn" id="btnAcceptNote">好，我来逛逛房间</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- 弹窗 2：点击桌布物件或墙上画框掉出来的真实实况卡 -->
+  <div class="modal-backdrop" id="memoryModal" aria-hidden="true">
+    <article class="memory-card" id="memoryCard" role="dialog" aria-modal="true" aria-labelledby="memoryLocation">
+      <button type="button" class="close-x" id="btnCloseMemory" aria-label="放回原处">✕</button>
+
+      <div class="memory-head">
+        <span class="live-pill" id="memoryTag"><span class="live-dot"></span>实况</span>
+        <span class="memory-location" id="memoryLocation"></span>
+      </div>
+
+      <div class="memory-stage">
+        <video id="memoryVideo" playsinline loop preload="metadata"></video>
+        <img id="memoryBonusImg" class="bonus-photo-full" alt="珍藏合影" hidden />
+
+        <div class="video-controls">
+          <button type="button" class="vc-btn" id="btnVideoPlayPause" aria-label="播放或暂停">⏸</button>
+          <button type="button" class="vc-btn" id="btnVideoSound" aria-label="开启或关闭视频声音">🔊 原声</button>
+          <button type="button" class="vc-btn" id="btnBonusToggle" hidden>📷 看看珍藏合影</button>
+        </div>
+      </div>
+
+      <div class="memory-copy">
+        <p class="memory-caption" id="memoryCaption"></p>
+        <p class="memory-story" id="memoryStory"></p>
+      </div>
+
+      <div class="memory-cat-footer">
+        <span class="mini-cat-icon" aria-hidden="true">🐈‍⬛</span>
+        <p class="memory-cat-remark" id="memoryCatRemark"></p>
+      </div>
+
+      <!-- 掉落的对应记忆碎片预览条 -->
+      <div class="shard-drop-banner" id="shardDropBanner">
+        <span class="shard-thumb" id="shardDropThumb" aria-hidden="true"></span>
+        <div class="shard-drop-info">
+          <strong id="shardDropTitle">掉落了一块记忆碎片</strong>
+          <span id="shardDropSub">收下后会自动拼进最后的画框里</span>
+        </div>
+      </div>
+
+      <div class="memory-bottom-bar">
+        <button type="button" class="warm-btn" id="btnPutBack">✨ 收下这块记忆碎片</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- 弹窗 3：随时查看的 4×2 记忆碎片画框进度 -->
+  <div class="modal-backdrop" id="puzzleDrawerModal" aria-hidden="true">
+    <article class="puzzle-drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <button type="button" class="close-x" id="btnCloseDrawer" aria-label="关闭碎片画框">✕</button>
+      <div class="drawer-head">
+        <h2 class="drawer-title" id="drawerTitle">记忆碎片 0 / 9</h2>
+      </div>
+
+      <div class="drawer-easel">
+        <div class="drawer-grid" id="drawerGrid"></div>
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" class="warm-btn" id="btnDrawerAssemble" hidden>✨ 拼合这幅画，听他亲口说</button>
+        <button type="button" class="warm-btn warm-btn-soft" id="btnDrawerKeepLooking">继续逛房间找碎片</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- 弹窗 3.5：拍立得胶片相册（浏览全部 35mm 胶片照片） -->
+  <div class="modal-backdrop" id="filmModal" aria-hidden="true">
+    <article class="film-gallery-card" role="dialog" aria-modal="true" aria-labelledby="filmGalleryTitle">
+      <button type="button" class="close-x" id="btnCloseFilm" aria-label="收起拍立得胶片册">✕</button>
+      <div class="film-gallery-head">
+        <span class="film-kicker">POLAROID · 35MM FILM ROLL</span>
+        <h2 class="film-gallery-title" id="filmGalleryTitle">拍立得 · 我们的胶片卷</h2>
+        <span class="film-counter" id="filmCounter">1 / 21</span>
+      </div>
+
+      <div class="polaroid-stage">
+        <button type="button" class="film-nav-btn film-nav-prev" id="btnFilmPrev" aria-label="上一张胶片">‹</button>
+        <figure class="polaroid-sheet" id="polaroidSheet">
+          <div class="polaroid-photo-wrap">
+            <img id="filmActiveImg" src="" alt="胶片照片" />
+          </div>
+          <figcaption class="polaroid-meta">
+            <span class="film-code-badge" id="filmActiveCode">KODAK · 01A</span>
+            <span class="film-caption-text" id="filmActiveCaption"></span>
+          </figcaption>
+        </figure>
+        <button type="button" class="film-nav-btn film-nav-next" id="btnFilmNext" aria-label="下一张胶片">›</button>
+      </div>
+
+      <div class="film-strip-wrap">
+        <div class="film-strip-track" id="filmStripTrack"></div>
+      </div>
+
+      <div class="film-shard-footer">
+        <div class="shard-drop-banner film-shard-banner" id="filmShardBanner">
+          <span class="shard-thumb" id="filmShardThumb" aria-hidden="true"></span>
+          <div class="shard-drop-info">
+            <strong id="filmShardTitle">掉落了记忆碎片 #9</strong>
+          </div>
+        </div>
+        <button type="button" class="warm-btn" id="btnFilmCollect">✨ 收下这块记忆碎片</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- 弹窗 4：终幕 · 6 块碎片拼合成“最后录音的画” + 亲口说的一句生日快乐 -->
+  <div class="modal-backdrop" id="cardModal" aria-hidden="true">
+    <article class="birthday-card-spread" role="dialog" aria-modal="true" aria-labelledby="cardHeadline">
+      <button type="button" class="close-x" id="btnCloseCard" aria-label="合上画框">✕</button>
+
+      <!-- 左页：9 块记忆碎片实时拼合成的拼图画框 -->
+      <div class="card-page card-page-left">
+        <div class="painting-stage-wrap">
+          <!-- 复古胡桃木鎏金画框：9 块拼图碎片飞入卡扣拼接成为拼图画作 -->
+          <div class="museum-frame" id="assembledFrame">
+            <div class="museum-mat">
+              <div class="assembled-painting" id="assembledPainting">
+                <!-- 9 块真实咬合拼图由 JS 动态注入并播放飞入拼接动画 -->
+                <div class="puzzle-assembly-grid" id="puzzleAssemblyGrid"></div>
+                <div class="painting-golden-flash" aria-hidden="true"></div>
+                <div class="painting-voice-aura" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 画框下方轻巧小工具：走进窗边看星空动画 / 重播拼合 / 吹蜡烛 -->
+          <button type="button" class="warm-btn starry-launch-btn" id="btnOpenStarryWindow">
+            拼好啦 · 一起走到窗边看星空
+          </button>
+          <div class="painting-sub-actions">
+            <button type="button" class="mini-charm-btn" id="btnReplayAssembly">↻ 再看碎片拼合</button>
+            <button type="button" class="mini-charm-btn" id="cakeCandleBtn" aria-label="点一下吹灭小蜡烛">
+              <span class="candle-emoji" id="candleEmoji">🕯️</span>
+              <span id="cakeHint">吹个小蜡烛许愿</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-spine" aria-hidden="true"></div>
+
+      <!-- 右页：亲口说的一句生日快乐 + 简短手写祝福 -->
+      <div class="card-page card-page-right">
+        <div class="card-kicker">HAPPY BIRTHDAY · ONLY FOR YOU</div>
+        <h2 class="card-headline" id="cardHeadline">乖宝，生日快乐。</h2>
+        <p class="card-subhead" id="cardSubhead"></p>
+
+        <div class="card-letter" id="cardLetter"></div>
+
+        <section class="voice-strip" id="voiceStrip" aria-label="亲口录制的生日快乐语音">
+          <button type="button" class="voice-play-btn" id="btnVoicePlay" aria-label="播放生日语音">
+            <span class="play-glyph" id="voicePlayGlyph">▶</span>
+          </button>
+          <div class="voice-meta">
+            <div class="voice-label-row">
+              <span class="voice-label" id="voiceLabel">点这里，听这幅画里的声音</span>
+              <span class="voice-time" id="voiceTime">0:00</span>
+            </div>
+            <div class="voice-bars" id="voiceBars" aria-hidden="true"></div>
+          </div>
+          <audio id="voiceAudio" preload="auto"></audio>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <!-- 弹窗 5：终幕彩蛋动画 · 拼完图后两人从房间窗边一起看星空与月亮（5 帧连续动画） -->
+  <div class="modal-backdrop starry-backdrop" id="starryModal" aria-hidden="true">
+    <section class="starry-cinema-shell" role="dialog" aria-modal="true" aria-label="一起从房间窗边看星空与月亮">
+      <div class="starry-top-bar">
+        <span class="starry-shot-pill" id="starryShotTag">FRAME 01 / 05</span>
+        <div class="starry-top-actions">
+          <button type="button" class="starry-ctrl-btn" id="btnBackToCard">← 回到录音画</button>
+          <button type="button" class="starry-ctrl-btn" id="btnCloseStarry" aria-label="回到餐桌">✕</button>
+        </div>
+      </div>
+
+      <div class="starry-canvas-frame">
+        <canvas id="starryCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="starry-bottom-bar">
+        <p class="starry-caption" id="starryCaption">拼完最后一帧，晚风轻轻推开了房间里的木窗。</p>
+        <div class="starry-controls-row">
+          <div class="starry-shot-dots" id="starryShotDots" role="tablist" aria-label="切换分镜帧">
+            <button type="button" class="shot-dot is-active" data-shot="0" aria-label="第 1 帧"></button>
+            <button type="button" class="shot-dot" data-shot="1" aria-label="第 2 帧"></button>
+            <button type="button" class="shot-dot" data-shot="2" aria-label="第 3 帧"></button>
+            <button type="button" class="shot-dot" data-shot="3" aria-label="第 4 帧"></button>
+            <button type="button" class="shot-dot" data-shot="4" aria-label="第 5 帧"></button>
+          </div>
+          <div class="starry-action-group">
+            <button type="button" class="starry-ctrl-btn" id="btnStarryReplay">↻ 重播 5 帧</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./config.js?v=24"></script>
+  <script src="./audio.js?v=16"></script>
+  <script src="./starry-window.js?v=19"></script>
+  <script src="./app.js?v=35"></script>
+</body>
+</html>
