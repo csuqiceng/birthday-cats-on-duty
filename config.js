@@ -24,9 +24,9 @@ window.CATS_ON_DUTY_CONFIG = {
     lines: [
       "圆眼镜旅伴正在厨房忙，锅里正冒着烟，暂时走不开。",
       "他交代了，今天先由我替他值班招待你。",
-      "这个房间里藏了 9 块记忆碎片——",
+      "这个房间里藏了记忆碎片——",
       "很多地方都可以点开哦。",
-      "把 9 块碎片都收齐，就能拼出他最后留给你的那幅画。"
+      "把 9 块碎片都收齐，就能拼出他最后留给你的惊喜啦。"
     ],
     signOff: "—— 今日值班领班 · 罗小黑",
     confirmBtn: "好，我来逛逛房间"
@@ -86,7 +86,7 @@ window.CATS_ON_DUTY_CONFIG = {
       posterSrc: "./media/12-cooking-poster.jpg",
       videoSrc: "./media/12-cooking-live.mp4",
       caption: "没锅也没关系，两个人挤在厨房里吃海底捞，热气一上来，小家就有了烟火气。",
-      storyNote: "说好在家吃海底捞，找不到锅干脆就在厨房吃。一人一件红围裙，锅里咕嘟咕嘟，桌边挤挤挨挨，比什么大餐都踏实。",
+      storyNote: "说好在家吃海底捞，找不到锅干脆就在厨房吃。一人一件红围裙，锅里咕嘟咕嘟，桌边挤挤挨挨，比什么大餐都棒！",
       blackCatRemark: "罗小黑指了指厨房：「他俩今天就在厨房吃海底捞，没锅也吃得可香了。」",
       defaultMuted: false
     },
@@ -101,7 +101,7 @@ window.CATS_ON_DUTY_CONFIG = {
       posterSrc: "./media/13-concert-glowstick.jpg",
       videoSrc: "./media/14-wubai-concert-web.mp4",
       caption: "从幕布进去的那一刻，眼前一整片蓝色海洋，到现在都还记得。",
-      storyNote: "一起去看伍佰演唱会，掀开幕布走进去，满场蓝光一下铺开。灯暗下来，牵着你的手挥荧光棒，跟着大家一起唱《再度重相逢》。",
+      storyNote: "一起去看伍佰演唱会，掀开幕布走进去，满场蓝光一下铺开。灯暗下来，牵着你的手挥荧光棒，跟着大家一起大声唱。",
       blackCatRemark: "罗小黑压低声音：「灯暗下来了——嘘，听东安湖那晚的合唱。」",
       defaultMuted: false
     },
@@ -119,7 +119,7 @@ window.CATS_ON_DUTY_CONFIG = {
       bonusToggleLabel: "🎞️ 翻出罗小黑大头贴",
       bonusBackLabel: "🎬 回到洪崖洞夜色",
       caption: "洪崖洞人山人海，我一路紧紧牵着你，生怕乖宝走丢。",
-      storyNote: "去洪崖洞看夜景，人特别多，挤来挤去的时候只想把你牵紧一点。灯再亮，镜头里也还是只装得下身边的你，还夹着我们挤在小镜头里一起拍的罗小黑四格大头贴。",
+      storyNote: "去洪崖洞看夜景，人特别多，挤来挤去的时候只想把你牵紧一点，想一直贴贴。",
       blackCatRemark: "罗小黑得意地晃了晃尾巴：「那天人那么多，他可一直把你牵得牢牢的，柜子里还收着你们给我拍的大头贴呢！」",
       defaultMuted: false
     },
@@ -134,7 +134,7 @@ window.CATS_ON_DUTY_CONFIG = {
       posterSrc: "./media/05-dalian-flower-poster.jpg",
       videoSrc: "./media/05-dalian-flower-live.mp4",
       caption: "大连的海特别蓝，我们在海边喂海鸥，风把你笑得亮亮的。",
-      storyNote: "大连海边蓝得不像话，拿着吃的喂海鸥，海风咸咸的，阳光暖暖的，你回头笑的时候，整个夏天都像电影。",
+      storyNote: "大连海边蓝得不像话，拿着吃的喂海鸥，海风咸咸的，阳光暖暖的，乖宝回头笑的时候，整个夏天都像电影。",
       blackCatRemark: "罗小黑抬头看画：「这幅画后面掉出来的碎片，还带着海风和海鸥的味道呢。」",
       defaultMuted: false
     },
@@ -149,7 +149,7 @@ window.CATS_ON_DUTY_CONFIG = {
       posterSrc: "./media/08-emei-sunrise-poster.jpg",
       videoSrc: "./media/08-emei-sunrise-live.mp4",
       caption: "爬了一整天的峨眉山，日出超级好看，就是心疼乖宝有点高反。",
-      storyNote: "在峨眉山爬了一天，累得不行，可太阳从云海里跳出来那一刻真的值了。就是看你有点高反，心疼得只想把你裹紧一点。",
+      storyNote: "在峨眉山爬了一天，累得不行，可太阳从云海里跳出来那一刻有乖宝在身边超级幸福。就是看你有点高反，很心疼。",
       blackCatRemark: "罗小黑眯着眼：「这幅画里藏着你们看过最亮的一片天，也藏着他心疼你的那一下。」",
       defaultMuted: false
     },
@@ -167,7 +167,7 @@ window.CATS_ON_DUTY_CONFIG = {
       bonusToggleLabel: "📷 看看喀什黄门合影",
       bonusBackLabel: "🎬 回到西域换装实况",
       caption: "新疆太美了，乖宝穿上新疆衣服的样子太漂亮，忍不住多看好多眼。",
-      storyNote: "新疆一路都美得不像话，等你换上新疆衣服站在那儿，我真的忍不住一直看。馕香、古城、黄门和阳光，全都记得。",
+      storyNote: "新疆一路都美得不像话，等你换上新疆衣服站在那儿，我真的忍不住一直看，超级喜欢。",
       blackCatRemark: "罗小黑盯着烤馕咽了口唾沫：「香得我都想咬一口——不过那天最好看的还是穿上新疆衣服的乖宝。」",
       defaultMuted: false
     },
@@ -185,7 +185,7 @@ window.CATS_ON_DUTY_CONFIG = {
       bonusToggleLabel: "📷 看看外滩夜色合影",
       bonusBackLabel: "🎬 回到明珠塔云端",
       caption: "东方明珠的玻璃栈道太吓人了，还好有乖宝在旁边。",
-      storyNote: "站在东方明珠玻璃栈道上，脚底下透明得吓人，我嘴上硬撑，其实还好有乖宝在旁边，才敢一起往下看。晚上又在外滩江边吹着风和它合影——只要牵着你的手，每座城市都值得反复回头看。",
+      storyNote: "站在东方明珠玻璃栈道上，脚底下透明得吓人，我嘴上硬撑，还好有乖宝在旁边，才敢一起往下看，乖宝给我超级多鼓励。",
       blackCatRemark: "罗小黑踮起脚尖：「这尊小东方明珠摆件，藏着你们在玻璃栈道上互相壮胆的那天哦！」",
       defaultMuted: false
     },
@@ -284,7 +284,7 @@ window.CATS_ON_DUTY_CONFIG = {
     envelopeTitle: "给乖宝",
     kicker: "HAPPY BIRTHDAY · ONLY FOR YOU",
     headline: "乖宝，生日快乐。",
-    subHeadline: "9 块记忆碎片，拼成了这幅装满我们声音的画。",
+    subHeadline: "",
     paragraphs: [
       "家附近公园晚风里的暖灯阁楼、拍立得里整卷 35mm 胶片、喀什古城飘香的烤馕、上海东方明珠下的江风、一起系着红围裙做饭的傍晚、东安湖蓝光里唱完的《再度重相逢》，还有山城灯火、大连花海和峨眉山顶的日出——",
       "把这一年散落在房间每个角落的碎片拼在一起，就是我最想一直珍藏的画面。",
