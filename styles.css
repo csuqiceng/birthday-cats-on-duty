@@ -1794,7 +1794,7 @@ body:not(.grey-cat-landed) .table-birthday-card { opacity: 0; pointer-events: no
 .polaroid-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   margin-top: 12px;
   padding: 0 2px;
@@ -1809,13 +1809,6 @@ body:not(.grey-cat-landed) .table-birthday-card { opacity: 0; pointer-events: no
   font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
-}
-
-.film-caption-text {
-  font-family: var(--font-kai);
-  font-size: 0.96rem;
-  color: #4d3527;
-  text-align: right;
 }
 
 .film-nav-btn {

@@ -208,27 +208,27 @@ window.CATS_ON_DUTY_CONFIG = {
     title: "拍立得 · 我们的胶片卷",
     closeRemark: "罗小黑轻拍拍立得：「这一卷胶片里，全是你们一路走过的光呀。」",
     photos: [
-      { code: "01A", src: "./art/胶片/web/film-01.jpg", thumb: "./art/胶片/web/thumb-01.jpg", caption: "大连星海湾 · 捧花与海鸥的晴朗午后" },
-      { code: "02A", src: "./art/胶片/web/film-02.jpg", thumb: "./art/胶片/web/thumb-02.jpg", caption: "夜色跨海大桥 · 牵手起舞的瞬间" },
-      { code: "03A", src: "./art/胶片/web/film-03.jpg", thumb: "./art/胶片/web/thumb-03.jpg", caption: "星海湾夜景 · 向海风张开双臂" },
-      { code: "04A", src: "./art/胶片/web/film-04.jpg", thumb: "./art/胶片/web/thumb-04.jpg", caption: "胶片大头贴 · 一起比个半边心" },
-      { code: "05A", src: "./art/胶片/web/film-05.jpg", thumb: "./art/胶片/web/thumb-05.jpg", caption: "胶片大头贴 · 托下巴的俏皮合影" },
-      { code: "06A", src: "./art/胶片/web/film-06.jpg", thumb: "./art/胶片/web/thumb-06.jpg", caption: "胶片大头贴 · 捏捏乖宝鼓鼓的脸颊" },
-      { code: "07A", src: "./art/胶片/web/film-07.jpg", thumb: "./art/胶片/web/thumb-07.jpg", caption: "胶片大头贴 · 凑近偷看镜头里的你" },
-      { code: "08A", src: "./art/胶片/web/film-08.jpg", thumb: "./art/胶片/web/thumb-08.jpg", caption: "鹅卵石海滩 · 迎着海风挥手" },
-      { code: "09A", src: "./art/胶片/web/film-09.jpg", thumb: "./art/胶片/web/thumb-09.jpg", caption: "跨海大桥晴日 · 笑得发亮的自拍" },
-      { code: "10A", src: "./art/胶片/web/film-10.jpg", thumb: "./art/胶片/web/thumb-10.jpg", caption: "复古有轨电车 · 窗边比耶的你" },
-      { code: "11A", src: "./art/胶片/web/film-11.jpg", thumb: "./art/胶片/web/thumb-11.jpg", caption: "复古有轨电车 · 绿窗暖影里靠在一起" },
-      { code: "12A", src: "./art/胶片/web/film-12.jpg", thumb: "./art/胶片/web/thumb-12.jpg", caption: "海岸砾石滩 · 一起搞怪摆拍" },
-      { code: "13A", src: "./art/胶片/web/film-13.jpg", thumb: "./art/胶片/web/thumb-13.jpg", caption: "海风晴空下 · 贴脸微笑的我们" },
-      { code: "14A", src: "./art/胶片/web/film-14.jpg", thumb: "./art/胶片/web/thumb-14.jpg", caption: "夜晚闪光灯 · 暗夜里最亮的笑容" },
-      { code: "15A", src: "./art/胶片/web/film-15.jpg", thumb: "./art/胶片/web/thumb-15.jpg", caption: "夜风胶片 · 闪光灯下的温柔定格" },
-      { code: "16A", src: "./art/胶片/web/film-16.jpg", thumb: "./art/胶片/web/thumb-16.jpg", caption: "深夜小店前 · 吃着甜筒的旅伴" },
-      { code: "17A", src: "./art/胶片/web/film-17.jpg", thumb: "./art/胶片/web/thumb-17.jpg", caption: "暖光居酒屋 · 端起小茶杯竖大拇指" },
-      { code: "18A", src: "./art/胶片/web/film-18.jpg", thumb: "./art/胶片/web/thumb-18.jpg", caption: "跨海大桥畔 · 挂着相机靠在栏杆边" },
-      { code: "19A", src: "./art/胶片/web/film-19.jpg", thumb: "./art/胶片/web/thumb-19.jpg", caption: "盛夏黄花丛 · 举着一朵小花笑" },
-      { code: "20A", src: "./art/胶片/web/film-20.jpg", thumb: "./art/胶片/web/thumb-20.jpg", caption: "大连海风里 · 头靠头的胶片自拍" },
-      { code: "21A", src: "./art/胶片/web/film-21.jpg", thumb: "./art/胶片/web/thumb-21.jpg", caption: "望向跨海大桥 · 举起手机记录风景的背影" }
+      { code: "01A", src: "./art/胶片/web/film-01.jpg?v=2", thumb: "./art/胶片/web/thumb-01.jpg", caption: "大连星海湾 · 捧花与海鸥的晴朗午后" },
+      { code: "02A", src: "./art/胶片/web/film-02.jpg?v=2", thumb: "./art/胶片/web/thumb-02.jpg", caption: "夜色跨海大桥 · 牵手起舞的瞬间" },
+      { code: "03A", src: "./art/胶片/web/film-03.jpg?v=2", thumb: "./art/胶片/web/thumb-03.jpg", caption: "星海湾夜景 · 向海风张开双臂" },
+      { code: "04A", src: "./art/胶片/web/film-04.jpg?v=2", thumb: "./art/胶片/web/thumb-04.jpg", caption: "胶片大头贴 · 一起比个半边心" },
+      { code: "05A", src: "./art/胶片/web/film-05.jpg?v=2", thumb: "./art/胶片/web/thumb-05.jpg", caption: "胶片大头贴 · 托下巴的俏皮合影" },
+      { code: "06A", src: "./art/胶片/web/film-06.jpg?v=2", thumb: "./art/胶片/web/thumb-06.jpg", caption: "胶片大头贴 · 捏捏乖宝鼓鼓的脸颊" },
+      { code: "07A", src: "./art/胶片/web/film-07.jpg?v=2", thumb: "./art/胶片/web/thumb-07.jpg", caption: "胶片大头贴 · 凑近偷看镜头里的你" },
+      { code: "08A", src: "./art/胶片/web/film-08.jpg?v=2", thumb: "./art/胶片/web/thumb-08.jpg", caption: "鹅卵石海滩 · 迎着海风挥手" },
+      { code: "09A", src: "./art/胶片/web/film-09.jpg?v=2", thumb: "./art/胶片/web/thumb-09.jpg", caption: "跨海大桥晴日 · 笑得发亮的自拍" },
+      { code: "10A", src: "./art/胶片/web/film-10.jpg?v=2", thumb: "./art/胶片/web/thumb-10.jpg", caption: "复古有轨电车 · 窗边比耶的你" },
+      { code: "11A", src: "./art/胶片/web/film-11.jpg?v=2", thumb: "./art/胶片/web/thumb-11.jpg", caption: "复古有轨电车 · 绿窗暖影里靠在一起" },
+      { code: "12A", src: "./art/胶片/web/film-12.jpg?v=2", thumb: "./art/胶片/web/thumb-12.jpg", caption: "海岸砾石滩 · 一起搞怪摆拍" },
+      { code: "13A", src: "./art/胶片/web/film-13.jpg?v=2", thumb: "./art/胶片/web/thumb-13.jpg", caption: "海风晴空下 · 贴脸微笑的我们" },
+      { code: "14A", src: "./art/胶片/web/film-14.jpg?v=2", thumb: "./art/胶片/web/thumb-14.jpg", caption: "夜晚闪光灯 · 暗夜里最亮的笑容" },
+      { code: "15A", src: "./art/胶片/web/film-15.jpg?v=2", thumb: "./art/胶片/web/thumb-15.jpg", caption: "夜风胶片 · 闪光灯下的温柔定格" },
+      { code: "16A", src: "./art/胶片/web/film-16.jpg?v=2", thumb: "./art/胶片/web/thumb-16.jpg", caption: "深夜小店前 · 吃着甜筒的旅伴" },
+      { code: "17A", src: "./art/胶片/web/film-17.jpg?v=2", thumb: "./art/胶片/web/thumb-17.jpg", caption: "暖光居酒屋 · 端起小茶杯竖大拇指" },
+      { code: "18A", src: "./art/胶片/web/film-18.jpg?v=2", thumb: "./art/胶片/web/thumb-18.jpg", caption: "跨海大桥畔 · 挂着相机靠在栏杆边" },
+      { code: "19A", src: "./art/胶片/web/film-19.jpg?v=2", thumb: "./art/胶片/web/thumb-19.jpg", caption: "盛夏黄花丛 · 举着一朵小花笑" },
+      { code: "20A", src: "./art/胶片/web/film-20.jpg?v=2", thumb: "./art/胶片/web/thumb-20.jpg", caption: "大连海风里 · 头靠头的胶片自拍" },
+      { code: "21A", src: "./art/胶片/web/film-21.jpg?v=2", thumb: "./art/胶片/web/thumb-21.jpg", caption: "望向跨海大桥 · 举起手机记录风景的背影" }
     ]
   },
 
@@ -286,9 +286,9 @@ window.CATS_ON_DUTY_CONFIG = {
     headline: "乖宝，生日快乐。",
     subHeadline: "",
     paragraphs: [
-      "家附近公园晚风里的暖灯阁楼、拍立得里整卷 35mm 胶片、喀什古城飘香的烤馕、上海东方明珠下的江风、一起系着红围裙做饭的傍晚、东安湖蓝光里唱完的《再度重相逢》，还有山城灯火、大连花海和峨眉山顶的日出——",
-      "把这一年散落在房间每个角落的碎片拼在一起，就是我最想一直珍藏的画面。",
-      "菜马上端上桌，点开这幅画里的声音，听我亲口说这一句："
+        "好想你，虽然知道你现在就在我身边，可我还是好想你。做这个的时候，想起以前的点点滴滴，感觉就像刚刚发生一样，那么熟悉。",
+        "总觉得和乖宝在一起的时光都特别开心，特别放松舒服。以后每一个生日我们都要一起过，还要一起做更多有趣又开心的事。",
+        "以后每天都开开心心、快快乐乐、平平安安！"
     ],
     starryBtnText: "拼好啦 · 一起走到窗边看星空",
     replayAssemblyBtn: "再看碎片拼合",
@@ -297,7 +297,7 @@ window.CATS_ON_DUTY_CONFIG = {
 
     /* 你亲口录制的生日语音设置 */
     voiceMessage: {
-      audioSrc: "", // 放好录音后填这里，例如："./media/birthday-voice.m4a"
+      audioSrc: "./media/birthday-voice.m4a",
       label: "点这里，听这幅画里的声音",
       playingLabel: "画里的他正在对你说……"
     }

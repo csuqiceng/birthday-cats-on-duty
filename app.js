@@ -112,7 +112,6 @@
     polaroidSheet: $("polaroidSheet"),
     filmActiveImg: $("filmActiveImg"),
     filmActiveCode: $("filmActiveCode"),
-    filmActiveCaption: $("filmActiveCaption"),
     btnFilmPrev: $("btnFilmPrev"),
     btnFilmNext: $("btnFilmNext"),
     filmStripTrack: $("filmStripTrack"),
@@ -965,6 +964,57 @@
   /* ----------------------------- 拍立得胶片相册 ----------------------------- */
   let filmActiveIndex = 0;
   let filmStripBuilt = false;
+  let filmRenderSeq = 0;
+  let filmFlipTimer = null;
+  let filmIdleWarmStarted = false;
+  const filmImageCache = new Map();
+
+  function preloadFilmPhoto(photo) {
+    if (!photo || !photo.src) return null;
+    let img = filmImageCache.get(photo.src);
+    if (!img) {
+      img = new Image();
+      img.decoding = "async";
+      img.src = photo.src;
+      filmImageCache.set(photo.src, img);
+      if (typeof img.decode === "function") {
+        img.decode().catch(() => {});
+      }
+    }
+    return img;
+  }
+
+  function warmFilmNeighbors(centerIdx) {
+    const photos = CFG.filmGallery && CFG.filmGallery.photos;
+    if (!photos || !photos.length) return;
+    const total = photos.length;
+    // 优先预加载往后 3 张与往前 2 张，确保连续点击“下一张/上一张”零等待
+    const offsets = [1, 2, -1, 3, -2];
+    offsets.forEach((off) => {
+      const target = photos[((centerIdx + off) % total + total) % total];
+      preloadFilmPhoto(target);
+    });
+  }
+
+  function warmAllFilmPhotosInBackground() {
+    if (filmIdleWarmStarted) return;
+    const photos = CFG.filmGallery && CFG.filmGallery.photos;
+    if (!photos || !photos.length) return;
+    filmIdleWarmStarted = true;
+    let cursor = 0;
+    const step = () => {
+      if (cursor >= photos.length) return;
+      preloadFilmPhoto(photos[cursor++]);
+      if (cursor < photos.length) {
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(step, { timeout: 600 });
+        } else {
+          window.setTimeout(step, 140);
+        }
+      }
+    };
+    window.setTimeout(step, 260);
+  }
 
   function renderFilmGallery(idx) {
     const gallery = CFG.filmGallery;
@@ -972,13 +1022,14 @@
     const total = gallery.photos.length;
     filmActiveIndex = ((idx % total) + total) % total;
     const current = gallery.photos[filmActiveIndex];
+    const seq = ++filmRenderSeq;
 
     if (!filmStripBuilt && el.filmStripTrack) {
       el.filmStripTrack.innerHTML = gallery.photos
         .map(
           (photo, i) => `
             <button type="button" class="film-thumb-btn" data-film-idx="${i}" aria-label="查看胶片 ${photo.code}">
-              <img src="${photo.thumb || photo.src}" alt="${photo.caption}" loading="lazy" />
+              <img src="${photo.thumb || photo.src}" alt="${photo.caption}" decoding="async" />
               <span class="film-thumb-code">${photo.code}</span>
             </button>
           `
@@ -995,16 +1046,37 @@
 
     if (el.filmGalleryTitle) el.filmGalleryTitle.textContent = gallery.title;
     if (el.filmCounter) el.filmCounter.textContent = `${filmActiveIndex + 1} / ${total}`;
-    if (el.filmActiveImg) {
-      el.filmActiveImg.src = current.src;
-      el.filmActiveImg.alt = current.caption;
-    }
     if (el.filmActiveCode) el.filmActiveCode.textContent = `KODAK · ${current.code}`;
-    if (el.filmActiveCaption) el.filmActiveCaption.textContent = current.caption;
+
+    if (el.filmActiveImg) {
+      el.filmActiveImg.decoding = "async";
+      el.filmActiveImg.alt = current.caption;
+      const cached = preloadFilmPhoto(current);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        el.filmActiveImg.src = current.src;
+      } else {
+        // 弱网首次切图时先秒出已加载好的缩略图，大图解码完成后无缝替换，杜绝卡顿假死感
+        if (current.thumb) el.filmActiveImg.src = current.thumb;
+        const applyFull = () => {
+          if (seq !== filmRenderSeq || !el.filmActiveImg) return;
+          el.filmActiveImg.src = current.src;
+        };
+        if (cached && typeof cached.decode === "function") {
+          cached.decode().then(applyFull).catch(applyFull);
+        } else if (cached) {
+          cached.addEventListener("load", applyFull, { once: true });
+        } else {
+          el.filmActiveImg.src = current.src;
+        }
+      }
+    }
+
+    warmFilmNeighbors(filmActiveIndex);
 
     if (el.polaroidSheet) {
+      clearTimeout(filmFlipTimer);
       el.polaroidSheet.classList.add("is-flipping");
-      window.setTimeout(() => el.polaroidSheet.classList.remove("is-flipping"), 180);
+      filmFlipTimer = window.setTimeout(() => el.polaroidSheet.classList.remove("is-flipping"), 140);
     }
 
     if (el.filmStripTrack) {
@@ -1058,6 +1130,7 @@
 
     renderFilmGallery(filmActiveIndex);
     openModal(el.filmModal);
+    warmAllFilmPhotosInBackground();
   }
 
   function closeFilmGallery() {
@@ -1447,8 +1520,14 @@
       if (!suppressClickAfterDrag) openOpeningNote();
     });
 
-    // 桌上的拍立得胶片相册
+    // 桌上的拍立得胶片相册（鼠标移到相机上即提前预热前 3 张胶片，点开秒出图）
     if (el.propPolaroid) {
+      const warmFirstFew = () => {
+        const photos = CFG.filmGallery && CFG.filmGallery.photos;
+        if (!photos) return;
+        for (let i = 0; i < Math.min(3, photos.length); i++) preloadFilmPhoto(photos[i]);
+      };
+      el.propPolaroid.addEventListener("pointerenter", warmFirstFew, { once: true });
       el.propPolaroid.addEventListener("click", () => {
         if (suppressClickAfterDrag) return;
         openFilmGallery();
