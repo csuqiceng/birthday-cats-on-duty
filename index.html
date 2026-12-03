@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>今天，猫替我值班 · 致乖宝</title>
-  <link rel="stylesheet" href="./styles.css?v=59" />
+  <link rel="stylesheet" href="./styles.css?v=62" />
 </head>
 <body data-phase="opening">
   <!-- 柔和暗木色柔焦背景延伸（恢复最开始那种舒适电影画幅感） -->
@@ -41,7 +41,7 @@
   <!-- 主舞台：可左右平滑拖动探索的全景手绘餐厅 -->
   <main class="panorama-viewport" id="panoramaViewport" aria-label="可左右滑动的家里的餐厅场景">
     <div class="scene-canvas" id="sceneCanvas">
-      <!-- 跟随说话对象移动的绘本对话框（贴在罗小黑 / 小灰猫 / 厨房门旁，点一下可收起） -->
+      <!-- 跟随说话对象移动的绘本对话框（贴在罗小黑 / 招财 / 厨房门旁，点一下可收起） -->
       <div class="cat-whisper" id="catWhisper" data-who="black" role="status" aria-live="polite" title="点一下收起对话框">
         <span class="whisper-speaker" id="whisperSpeaker">罗小黑</span>
         <p class="whisper-text" id="whisperText">我叼来一张纸条，点我接过吧 ✉️</p>
@@ -232,12 +232,12 @@
         </span>
       </button>
 
-      <!-- 被小灰猫压在爪子下、集齐 6 块碎片后扒出来的最终画卡 -->
+      <!-- 被招财压在爪子下、集齐 6 块碎片后扒出来的最终画卡 -->
       <button
         type="button"
         class="table-birthday-card"
         id="tableCardBtn"
-        aria-label="打开小灰猫扒出来的生日画卡，拼合记忆碎片"
+        aria-label="打开招财扒出来的生日画卡，拼合记忆碎片"
       >
         <span class="envelope-body">
           <span class="envelope-flap"></span>
@@ -262,15 +262,15 @@
         <span class="cat-nameplate">罗小黑 · 值班中</span>
       </button>
 
-      <!-- 最终画卡看守员：小灰猫（与罗小黑同画风动画形象，接过交接条后从地板跳上餐桌） -->
-      <button type="button" class="cat-actor cat-grey" id="greyCatBtn" aria-label="小灰猫" disabled>
+      <!-- 最终画卡看守员：招财（与罗小黑同画风动画形象，接过交接条后从地板跳上餐桌） -->
+      <button type="button" class="cat-actor cat-grey" id="greyCatBtn" aria-label="招财" disabled>
         <span class="cat-shadow cat-shadow-grey" aria-hidden="true"></span>
         <div class="cat-art-wrap">
-          <img class="cat-art grey-cat-pose grey-cat-sitting" src="./art/cat-grey-jump-seated.webp" alt="蓝灰色眼睛的银渐层小灰猫" draggable="false" />
+          <img class="cat-art grey-cat-pose grey-cat-sitting" src="./art/cat-grey-jump-seated.webp" alt="蓝灰色眼睛的银渐层招财" draggable="false" />
           <img class="cat-art grey-cat-pose grey-cat-crouching" src="./art/cat-grey-jump-crouch.webp" alt="" draggable="false" />
           <img class="cat-art grey-cat-pose grey-cat-airborne" src="./art/cat-grey-jump-leap.webp" alt="" draggable="false" />
         </div>
-        <span class="cat-nameplate">小灰猫 · 压着底卡</span>
+        <span class="cat-nameplate">招财 · 压着底卡</span>
       </button>
     </div>
   </main>
@@ -313,11 +313,6 @@
       <div class="memory-copy">
         <p class="memory-caption" id="memoryCaption"></p>
         <p class="memory-story" id="memoryStory"></p>
-      </div>
-
-      <div class="memory-cat-footer">
-        <span class="mini-cat-icon" aria-hidden="true">🐈‍⬛</span>
-        <p class="memory-cat-remark" id="memoryCatRemark"></p>
       </div>
 
       <!-- 掉落的对应记忆碎片预览条 -->
@@ -419,9 +414,8 @@
             拼好啦 · 一起走到窗边看星空
           </button>
           <div class="painting-sub-actions">
-            <button type="button" class="mini-charm-btn" id="btnReplayAssembly">↻ 再看碎片拼合</button>
+            <button type="button" class="mini-charm-btn" id="btnReplayAssembly">再看碎片拼合</button>
             <button type="button" class="mini-charm-btn" id="cakeCandleBtn" aria-label="点一下吹灭小蜡烛">
-              <span class="candle-emoji" id="candleEmoji">🕯️</span>
               <span id="cakeHint">吹个小蜡烛许愿</span>
             </button>
           </div>
@@ -460,10 +454,6 @@
     <section class="starry-cinema-shell" role="dialog" aria-modal="true" aria-label="一起从房间窗边看星空与月亮">
       <div class="starry-top-bar">
         <span class="starry-shot-pill" id="starryShotTag">FRAME 01 / 05</span>
-        <div class="starry-top-actions">
-          <button type="button" class="starry-ctrl-btn" id="btnBackToCard">← 回到录音画</button>
-          <button type="button" class="starry-ctrl-btn" id="btnCloseStarry" aria-label="回到餐桌">✕</button>
-        </div>
       </div>
 
       <div class="starry-canvas-frame">
@@ -481,16 +471,16 @@
             <button type="button" class="shot-dot" data-shot="4" aria-label="第 5 帧"></button>
           </div>
           <div class="starry-action-group">
-            <button type="button" class="starry-ctrl-btn" id="btnStarryReplay">↻ 重播 5 帧</button>
+            <button type="button" class="starry-ctrl-btn" id="btnBackToCard">回到录音画</button>
           </div>
         </div>
       </div>
     </section>
   </div>
 
-  <script src="./config.js?v=24"></script>
+  <script src="./config.js?v=29"></script>
   <script src="./audio.js?v=16"></script>
-  <script src="./starry-window.js?v=19"></script>
-  <script src="./app.js?v=35"></script>
+  <script src="./starry-window.js?v=20"></script>
+  <script src="./app.js?v=41"></script>
 </body>
 </html>

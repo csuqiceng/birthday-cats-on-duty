@@ -1547,21 +1547,6 @@ body:not(.grey-cat-landed) .table-birthday-card { opacity: 0; pointer-events: no
 .memory-card.is-concert .memory-caption { color: #f4f9ff; }
 .memory-card.is-concert .memory-story { color: #b7cee8; }
 
-.memory-cat-footer {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  margin-top: 8px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: rgba(154, 118, 86, 0.1);
-}
-
-.memory-card.is-concert .memory-cat-footer { background: rgba(98, 179, 255, 0.12); }
-.mini-cat-icon { font-size: 1rem; line-height: 1.4; }
-.memory-cat-remark { margin: 0; font-size: 0.84rem; line-height: 1.55; color: #5b4437; }
-.memory-card.is-concert .memory-cat-remark { color: #c5e2ff; }
-
 /* 掉落记忆碎片预告条 */
 .shard-drop-banner {
   margin-top: 10px;

@@ -19,7 +19,7 @@
       id: "shot2",
       tag: "FRAME 02 / 05",
       durationMs: 4800,
-      caption: "热菜还在桌上冒着气，罗小黑和小灰猫也悄悄跳上了窗台。"
+      caption: "热菜还在桌上冒着气，罗小黑和招财也悄悄跳上了窗台。"
     },
     {
       id: "shot3",

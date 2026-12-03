@@ -83,7 +83,6 @@
     memoryBonusImg: $("memoryBonusImg"),
     memoryCaption: $("memoryCaption"),
     memoryStory: $("memoryStory"),
-    memoryCatRemark: $("memoryCatRemark"),
     shardDropBanner: $("shardDropBanner"),
     shardDropThumb: $("shardDropThumb"),
     shardDropTitle: $("shardDropTitle"),
@@ -132,7 +131,6 @@
     btnOpenStarryWindow: $("btnOpenStarryWindow"),
     btnReplayAssembly: $("btnReplayAssembly"),
     cakeCandleBtn: $("cakeCandleBtn"),
-    candleEmoji: $("candleEmoji"),
     cakeHint: $("cakeHint"),
 
     // 终幕窗边星空 5 帧动画弹窗
@@ -142,8 +140,6 @@
     starryCaption: $("starryCaption"),
     starryShotDots: Array.from(document.querySelectorAll(".shot-dot")),
     btnBackToCard: $("btnBackToCard"),
-    btnCloseStarry: $("btnCloseStarry"),
-    btnStarryReplay: $("btnStarryReplay"),
 
     cardHeadline: $("cardHeadline"),
     cardSubhead: $("cardSubhead"),
@@ -346,7 +342,7 @@
   }
 
   /* ----------------------------- 舒适完整景别 + 丝滑左右平摇 ----------------------------- */
-  // camPan: -1 (看左翼厨房与老柜) <-> 0 (完整舒适全景，与最开始景别一致) <-> +1 (看右翼日落画与小灰猫)
+  // camPan: -1 (看左翼厨房与老柜) <-> 0 (完整舒适全景，与最开始景别一致) <-> +1 (看右翼日落画与招财)
   let camPan = 0;
 
   function isNativeMobilePan() {
@@ -516,7 +512,6 @@
   function hydrateStaticContent() {
     const ui = CFG.uiTexts || {};
     const cardCfg = CFG.birthdayCard || {};
-    const starryCfg = CFG.starryFinale || {};
 
     document.title = CFG.pageTitle;
     setWhisper("black", CFG.cats.black.name, CFG.openingNote.peekHint);
@@ -544,9 +539,10 @@
     if (el.btnReplayAssembly && cardCfg.replayAssemblyBtn) el.btnReplayAssembly.textContent = cardCfg.replayAssemblyBtn;
     el.cakeHint.textContent = cardCfg.candlePrompt || "吹个小蜡烛许愿";
 
-    // 片尾星空按钮文案
-    if (el.btnBackToCard && starryCfg.backToCardBtn) el.btnBackToCard.textContent = starryCfg.backToCardBtn;
-    if (el.btnStarryReplay && starryCfg.replayBtn) el.btnStarryReplay.textContent = starryCfg.replayBtn;
+    // 片尾星空底部按钮文案
+    if (el.btnBackToCard && CFG.starryFinale && CFG.starryFinale.backToCardBtn) {
+      el.btnBackToCard.textContent = CFG.starryFinale.backToCardBtn;
+    }
 
     // 语音条与声波条
     el.voiceLabel.textContent = cardCfg.voiceMessage.label;
@@ -646,7 +642,6 @@
     el.memoryLocation.textContent = item.subtitle;
     el.memoryCaption.textContent = item.caption;
     el.memoryStory.textContent = item.storyNote;
-    el.memoryCatRemark.textContent = item.blackCatRemark;
 
     // 附属照片切换按钮（东安湖合影 / 罗小黑大头贴）
     if (item.bonusPhotoSrc) {
@@ -719,7 +714,6 @@
     el.memoryLocation.textContent = cameo.subtitle;
     el.memoryCaption.textContent = cameo.caption;
     el.memoryStory.textContent = cameo.storyNote || "";
-    el.memoryCatRemark.textContent = cameo.catRemark || "";
     el.memoryBonusImg.hidden = true;
     el.btnBonusToggle.hidden = true;
     el.shardDropBanner.hidden = true;
@@ -1096,7 +1090,7 @@
     }
   }
 
-  /* ----------------------------- 小灰猫扒出最终画卡 ----------------------------- */
+  /* ----------------------------- 招财扒出最终画卡 ----------------------------- */
   function revealBirthdayCardByGreyCat() {
     if (state.cardRevealed) return;
     state.cardRevealed = true;
@@ -1109,7 +1103,7 @@
       sound.playCardSlide();
       el.tableCardBtn.classList.add("is-revealed");
       const greyNameplate = el.greyCatBtn.querySelector(".cat-nameplate");
-      if (greyNameplate) greyNameplate.textContent = "小灰猫 · 扒出来啦";
+      if (greyNameplate) greyNameplate.textContent = "招财 · 扒出来啦";
       setWhisper("grey", CFG.cats.grey.name, CFG.cats.grey.pushCardLine);
       spawnSparkleBurst(window.innerWidth * 0.54, window.innerHeight * 0.78, 30);
     }, 280);
@@ -1342,11 +1336,9 @@
 
     if (state.candleBlown) {
       sound.playCandleBlow();
-      el.candleEmoji.textContent = "✨";
       el.cakeHint.textContent = CFG.birthdayCard.candleBlownText || "愿望收到啦";
       spawnSparkleBurst(window.innerWidth * 0.34, window.innerHeight * 0.68, 30);
     } else {
-      el.candleEmoji.textContent = "🕯️";
       el.cakeHint.textContent = CFG.birthdayCard.candlePrompt || "吹个小蜡烛许愿";
     }
   }
@@ -1387,10 +1379,9 @@
     el.greyCatBtn.disabled = true;
     el.tableCardBtn.classList.remove("is-revealed");
     el.cakeCandleBtn.classList.remove("is-blown");
-    el.candleEmoji.textContent = "🕯️";
     el.cakeHint.textContent = CFG.birthdayCard.candlePrompt || "吹个小蜡烛许愿";
     const greyNameplate = el.greyCatBtn.querySelector(".cat-nameplate");
-    if (greyNameplate) greyNameplate.textContent = "小灰猫 · 压着底卡";
+    if (greyNameplate) greyNameplate.textContent = "招财 · 压着底卡";
 
     updateProgressUI();
     setPhase("opening");
@@ -1530,7 +1521,7 @@
       });
     });
 
-    // 小灰猫落桌后恢复互动，并露出桌上的底卡。
+    // 招财落桌后恢复互动，并露出桌上的底卡。
     el.greyCatBtn.addEventListener("animationend", (event) => {
       if (event.target === el.greyCatBtn && event.animationName === "greyCatJumpOnTable" &&
           el.greyCatBtn.classList.contains("is-jumping-up")) {
@@ -1538,7 +1529,7 @@
       }
     });
 
-    // 小灰猫点击
+    // 招财点击
     el.greyCatBtn.addEventListener("click", () => {
       if (suppressClickAfterDrag) return;
       sound.startBgm();
@@ -1550,7 +1541,7 @@
           setWhisper("grey", CFG.cats.grey.name, guardLines[state.greyGuardClicks]);
           state.greyGuardClicks++;
         } else {
-          // 连续戳三次，傲娇小灰猫提前把最终画卡扒出来（顺便收齐剩余碎片）
+          // 连续戳三次，傲娇招财提前把最终画卡扒出来（顺便收齐剩余碎片）
           CFG.tableItems.forEach((it) => state.visitedIds.add(it.id));
           updateProgressUI();
           revealBirthdayCardByGreyCat();
@@ -1631,13 +1622,9 @@
     el.cakeCandleBtn.addEventListener("click", toggleCandle);
 
     // 终幕星空 5 帧动画控制
-    el.btnBackToCard.addEventListener("click", () => closeStarryWindow(true));
-    el.btnCloseStarry.addEventListener("click", () => closeStarryWindow(false));
+    if (el.btnBackToCard) el.btnBackToCard.addEventListener("click", () => closeStarryWindow(true));
     el.starryModal.addEventListener("click", (e) => {
       if (e.target === el.starryModal) closeStarryWindow(false);
-    });
-    el.btnStarryReplay.addEventListener("click", () => {
-      if (starryCinema) starryCinema.start(0);
     });
     el.starryShotDots.forEach((dot) => {
       dot.addEventListener("click", () => {
